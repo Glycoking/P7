@@ -1,0 +1,33 @@
+# Best-config run for the relation-shape study (restructured scenarios).
+# Same settings as openai_best_fol_default; rodi_root is the mounted outputs/restructured folder.
+# Run: DR_SPIDER_DIR=<repo>/outputs/restructured docker compose -f docker-compose.yml -f docker-compose.dr_spider.yml run --rm fgf-pipeline python scripts/run_pipeline.py --config configs/restructure_best.yaml
+# Default OpenAI configuration for the public release.
+# Uses GPT/OpenAI with the internal materialization-based FOL portfolio selector.
+rodi_root: /dr_spider
+work: /outputs/restructure_best
+scenarios:
+  - cmt_renamed
+  - cmt_renamed__rs_inline_1to1
+  - cmt_renamed__rs_nm_junction
+fraction: 1.0
+seed: coding-fgf-dev10-v1
+embedding_provider: openai
+embedding_model: text-embedding-3-small
+llm_provider: openai
+llm_model: gpt-5.4-nano-2026-03-17
+k: 16
+match_workers: 4
+codegen_self_consistency: 3
+db_loader: psql
+fol_portfolio: true
+fol_portfolio_arms:
+  - full9_default
+  - stage2_hybrid
+  - stage2c_round2_only
+fol_portfolio_selector: internal_materialization
+
+# Matching and retrieval settings.
+retrieval_metric: cosine
+match_candidate_limit: 16
+match_candidate_context: full
+match_validation: all

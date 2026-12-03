@@ -17,3 +17,19 @@ Run spider
 docker compose -f docker-compose.yml -f docker-compose.dr_spider.yml run --rm fgf-pipeline python scripts/run_pipeline.py --config configs/openai_best_fol_default.yaml --scenario cmt_renamed --rodi-root /dr_spider
 
 
+To run Spider and Krown:
+
+1 Create scenarios with the following commands:
+
+python -m coding_fgf.dr_spider create --rodi-root ../RODI --scenario cmt_renamed --out-root <OUT> --with-distractors
+python -m coding_fgf.krown create --rodi-root ../RODI --scenario cmt_renamed --out-root <OUT>
+
+2 Run the pipeline with the following command:
+set DR_SPIDER_DIR=<OUT>
+docker compose -f docker-compose.yml -f docker-compose.dr_spider.yml run --rm fgf-pipeline python scripts/run_pipeline.py --config configs/dr_spider_cheap.yaml
+
+3 Score the runs with the following command:
+python -m coding_fgf.robustness score --base <work>/runs/cmt_renamed --run cmt_renamed__krown_nulls_p20=<work>/runs/cmt_renamed__krown_nulls_p20 --output robustness.json
+python -m coding_fgf.robustness stage --run-dir <work>/runs/cmt_renamed__krown_rows_p50
+
+4 Results will be in the output directory specified in the commands above. Make sure to check the generated files for metrics and summaries of the runs.
